@@ -446,9 +446,10 @@ Dearly is a static SPA, so it can be self-hosted for free on **GitHub Pages** wi
 2. Push this repo (see commands below).
 3. In GitHub → Settings → Pages → Build and deployment → Source: select **GitHub Actions**.
 4. On the first push to `main`, the `.github/workflows/deploy.yml` workflow builds `dist/` and publishes it to GitHub Pages.
-5. Your site will be available at:
-   - **User/org site:** `https://<your-username>.github.io/` (leave `VITE_BASE_PATH` empty in the workflow).
-   - **Project site:** `https://<your-username>.github.io/<repo-name>/` (the workflow already sets `VITE_BASE_PATH` to `/<repo-name>/`).
+5. Your site will be available at `https://mmatinmobini.github.io/dearly/` (a project site with base path `/dearly/`).
+6. If you rename or fork the repository, update both `VITE_BASE_PATH` in `.github/workflows/deploy.yml` and `BASE` in `public/404.html` to `/<new-repo-name>/`, or empty for a user/org site.
+
+`public/404.html` is a GitHub Pages SPA fallback: GitHub Pages returns it for unknown paths such as `/dearly/b/<shareToken>`. It stores the requested path in `sessionStorage` and redirects to the app root; `index.html` restores the URL with `history.replaceState` before React Router mounts, so direct links to published birthdays and dashboard routes work.
 
 The CI workflow (`.github/workflows/ci.yml`) runs on every push and pull request to `main` and `develop`, verifying typecheck, lint, unit tests, and the production build before anything is deployed.
 

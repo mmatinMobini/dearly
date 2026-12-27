@@ -32,6 +32,21 @@
         }
       })();
     </script>
+    <script>
+      // Restore SPA deep-link paths bounced through 404.html on GitHub Pages
+      // before React Router reads window.location.
+      (function () {
+        try {
+          var pending = sessionStorage.getItem('dearly:spa-path');
+          if (pending) {
+            sessionStorage.removeItem('dearly:spa-path');
+            if (pending.charAt(0) === '/') window.history.replaceState(null, '', pending);
+          }
+        } catch (_) {
+          /* ignore */
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
