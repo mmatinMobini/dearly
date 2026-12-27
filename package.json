@@ -1,7 +1,7 @@
 {
   "name": "dearly",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Dearly — a creator platform for personal digital birthday experiences.",
   "type": "module",
   "scripts": {
