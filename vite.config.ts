@@ -7,7 +7,9 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   // For GitHub Pages project sites set VITE_BASE_PATH=/<repo-name>/
   // (for example VITE_BASE_PATH=/dearly/). Leave unset for user/org pages.
-  base: import.meta.env.VITE_BASE_PATH ?? '/',
+  // Use process.env (not import.meta.env): Vite and Vitest both evaluate
+  // vite.config.ts in Node, where import.meta.env is not defined.
+  base: process.env.VITE_BASE_PATH ?? '/',
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
