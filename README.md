@@ -6,8 +6,17 @@ No AI features, no AI keys, no tracking. Everything runs in the browser against 
 
 ---
 
+## Live demo
+
+**Try it now:** **[mmatinmobini.github.io/dearly](https://mmatinmobini.github.io/dearly/)** — click **Try the live demo** (or open [`/demo`](https://mmatinmobini.github.io/dearly/demo)) to step straight into a seeded workspace. No account, install, or setup is needed.
+
+The GitHub Pages deployment is built without Supabase credentials, so it runs in the built-in **local demo mode**: four sample birthdays — with generated photos, voice notes, and music — are created inside your browser and saved to that browser only (localStorage + IndexedDB). Publish a page in the demo and its share link opens in the same browser. To connect the hosted site to a real Supabase project instead, add two repository Variables and re-run the deploy — see [Self-hosting on GitHub](#self-hosting-on-github-github-pages).
+
+---
+
 ## Table of contents
 
+- [Live demo](#live-demo)
 - [Features](#features)
 - [Tech stack](#tech-stack)
 - [Quick start (local demo mode)](#quick-start-local-demo-mode)
@@ -254,6 +263,7 @@ The suite (`e2e/dearly.spec.ts`) covers:
 3. **Studio media** — upload a photo into a draft's gallery, save a caption, verify persistence in the demo database, reload, and confirm the image and caption survive with "All changes saved".
 4. **Wizard** — create a birthday, move through steps, jump back via the step rail, and see the new draft in the Birthdays list.
 5. **Accounts and errors** — failed sign-in messaging, sign-up validation (password mismatch), successful sign-up into an empty workspace with reload persistence, unavailable public links, and the branded 404 route.
+6. **Live demo entry** — the landing page's "Try the live demo" call-to-action opens `/demo`, shows the setup state, signs into the demo account, forwards to `/dashboard`, and shows the "Local demo" badge.
 
 **Browser requirement.** By default Playwright uses its bundled Chromium, which you install once with:
 
@@ -293,6 +303,7 @@ Or use Edge with `PLAYWRIGHT_CHANNEL=msedge`. Set `PLAYWRIGHT_PORT` to change th
 | `/dashboard/birthdays/:id/wizard` | Creator | Resume the wizard for a draft. |
 | `/dashboard/birthdays/:id/edit` | Creator | Studio editor. |
 | `/dashboard/birthdays/:id/preview` | Creator | Full-page preview with "Back to studio"; reads live store state when available. |
+| `/demo` | Public | One-click live demo entry: signs into the seeded demo workspace in demo mode (seeding on first use), or explains that a Supabase-connected deployment has no demo workspace. |
 | `/b/:shareToken` | Public | Published birthday experience. |
 | `*` | Public | Branded "We couldn't find that page." screen. |
 
@@ -396,7 +407,8 @@ Before going live:
 
 Dearly follows **semantic versioning** (`MAJOR.MINOR.PATCH`) tracked in `package.json` and as git tags:
 
-- `v1.0.3` — base-path-aware routing, share links, and auth redirects for GitHub Pages sub-path hosting (current).
+- `v1.1.0` — one-click live demo entry at `/demo`, "Try the live demo" call-to-actions on the landing page, and optional Supabase repository Variables in the Pages deploy workflow (current).
+- `v1.0.3` — base-path-aware routing, share links, and auth redirects for GitHub Pages sub-path hosting.
 - `v1.0.2` — `404.html` SPA fallback so direct links to `/b/:shareToken` and dashboard routes work on GitHub Pages.
 - `v1.0.1` — CI fix: read `VITE_BASE_PATH` from `process.env` in `vite.config.ts`.
 - `v1.0.0` — initial stable release.
@@ -455,6 +467,12 @@ Dearly is a static SPA, so it can be self-hosted for free on **GitHub Pages** wi
 `public/404.html` is a GitHub Pages SPA fallback: GitHub Pages returns it for unknown paths such as `/dearly/b/<shareToken>`. It stores the requested path in `sessionStorage` and redirects to the app root; `index.html` restores the URL with `history.replaceState` before React Router mounts, so direct links to published birthdays and dashboard routes work.
 
 The app itself is base-path aware (`src/shared/lib/paths.ts`): React Router runs with `basename` set from `import.meta.env.BASE_URL`, and share links, "open live page" anchors, the error boundary's reload button, and Supabase auth redirect URLs all include the deployment base path. See `CHANGELOG.md` for the release history.
+
+### Live demo on GitHub Pages
+
+The deployed site **is** the project's live demo. It is built without Supabase credentials, so every visitor gets the local demo backend and the landing page shows **Try the live demo** (which launches the seeded workspace through `/demo`). Nothing is stored on a server — each visitor's pages live in their own browser.
+
+To connect the Pages deployment to Supabase instead, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` under **Settings → Secrets and variables → Actions → Variables** and re-run the "Deploy to GitHub Pages" workflow (or push to `main`). The workflow already passes them to the build; when they are empty, the build stays in demo mode. With Supabase configured, demo-mode labels and the "Try the live demo" buttons disappear automatically, and `/demo` explains that the demo workspace is not available. Remember to add `https://<user>.github.io/<repo>/auth/reset-password` and `https://<user>.github.io/<repo>/auth/sign-in` to Supabase Auth → Redirect URLs.
 
 The CI workflow (`.github/workflows/ci.yml`) runs on every push and pull request to `main` and `develop`, verifying typecheck, lint, unit tests, and the production build before anything is deployed.
 

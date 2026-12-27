@@ -41,6 +41,11 @@ jobs:
           # For a project site (https://<owner>.github.io/<repo>/) set this to /<repo>/
           # For a user/org site (https://<owner>.github.io/) leave it empty.
           VITE_BASE_PATH: /${{ github.event.repository.name }}/
+          # Optional: add these as repository Variables (Settings → Secrets and
+          # variables → Actions → Variables) to connect the deployed site to
+          # Supabase. When unset the build runs in the built-in live demo mode.
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
 
       - name: Upload build artifact
         uses: actions/upload-pages-artifact@v3

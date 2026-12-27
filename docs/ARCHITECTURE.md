@@ -288,7 +288,7 @@ Persistence semantics:
 - **Lazy (`React.lazy` + `Suspense`):** landing page, BirthdaysPage, CalendarPage, LibraryPage, SettingsPage, NewBirthdayPage, BirthdayWizardPage, StudioPage, PreviewPage, PublicBirthdayPage. A branded `RouteFallback` is shown while chunks load.
 - **Guests only:** `/auth/*` (with `/auth` redirecting to `/auth/sign-in`).
 - **Creator only (`ProtectedRoute`):** `/dashboard/*`, `/dashboard/birthdays/new`, `/dashboard/birthdays/:id/wizard`, `/dashboard/birthdays/:id/edit`, `/dashboard/birthdays/:id/preview`.
-- **Public:** `/` and `/b/:shareToken`. Unknown paths render `NotFoundPage` ("We couldn't find that page.") with links that adapt to auth state.
+- **Public:** `/`, `/demo`, and `/b/:shareToken`. `/demo` (`DemoEntryPage`, lazy) is the one-click live demo entry: in demo mode it signs into the seeded demo account (or skips ahead when the demo user is already signed in), forwards to `?redirect=` (sanitised to app-internal paths, default `/dashboard`), and renders loading, error/retry, and a "not available on a Supabase deployment" explanation when `isDemoMode` is false. The landing page shows "Try the live demo" call-to-actions (header, hero, final CTA, footer) only in demo mode. Unknown paths render `NotFoundPage` ("We couldn't find that page.") with links that adapt to auth state.
 
 The studio and preview are full-viewport routes outside `DashboardLayout`; the studio has its own header (back link, title, status, save indicator, panel toggle, device toggle, Preview, Publish/Unpublish, share link) and the preview has "Back to studio", the page title, status badge, privacy note ("Only you can see this preview"), and a "Live page" link when published.
 
@@ -375,7 +375,7 @@ sequenceDiagram
 |---|---|---|
 | Unit | Vitest | Date/countdown utilities, colour/contrast helpers, file validation, share tokens, format helpers, theme presets/resolution, birthday schemas/defaults/helpers, draft/publish validation, calendar grouping, editor store, Supabase mappers, mock backend contract parity (auth, ownership isolation, persistence rule, publishing lifecycle, media service, duplicate/delete, seed) |
 | Component | Vitest + React Testing Library + user-event | `PublicExperience` (cover, no autoplay, envelope, cake/confetti, gallery lightbox keyboard/focus, voice player, music dock, replay, reduced motion, fallbacks, `AbortError` race), `Field` |
-| E2E | Playwright | Studio edit/autosave/reload/preview/publish/unpublish journey, public audio behaviour, studio photo upload + caption persistence, wizard creation + step navigation, accounts/validation/unavailable links/404 |
+| E2E | Playwright | Studio edit/autosave/reload/preview/publish/unpublish journey, public audio behaviour, studio photo upload + caption persistence, wizard creation + step navigation, accounts/validation/unavailable links/404, landing "Try the live demo" → `/demo` → seeded dashboard |
 
 Test environment: jsdom configured in `vite.config.ts`; `src/test/setup.ts` registers jest-dom and mocks `matchMedia`, `ResizeObserver`, `HTMLMediaElement.play/pause/load`, and object URLs. Unit/component/E2E tests run against the deterministic local demo backend; Supabase SQL policies are verified against a Supabase project with the checklist in `README.md`.
 

@@ -231,6 +231,7 @@ Themes are `ThemeConfig` values. Adding a preset is adding one object to `THEME_
 | `/dashboard/birthdays/:id/wizard` | Owner | Remaining wizard steps |
 | `/dashboard/birthdays/:id/edit` | Owner | Full-screen editor studio |
 | `/dashboard/birthdays/:id/preview` | Owner | Full draft preview experience |
+| `/demo` | Public | One-click live demo entry (demo mode only; signs into the seeded workspace) |
 | `/b/:shareToken` | Public | Published recipient experience |
 | `*` | Public | Not found |
 

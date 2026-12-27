@@ -122,7 +122,7 @@
 
 - [x] SQL migrations (schema, triggers, RLS, storage policies, RPC, hardening), `supabase/config.toml`, `.env.example`.
 - [x] Supabase repository/storage/auth implementation reviewed against migrations; RLS/storage verification queries documented in `README.md`.
-- [x] Playwright suite (5 journeys): studio edit/autosave/preview/publish/unpublish, published-page audio behaviour, studio photo upload + caption persistence, wizard creation + navigation, accounts/validation/unavailable links/404. Runs against the production build via `vite preview` on dedicated port 5273 with forced demo-mode env vars; `PLAYWRIGHT_CHANNEL=chrome` supported because bundled Chromium may be unavailable.
+- [x] Playwright suite (5 journeys at v1.0, 6 from v1.1): studio edit/autosave/preview/publish/unpublish, published-page audio behaviour, studio photo upload + caption persistence, wizard creation + navigation, accounts/validation/unavailable links/404, and landing "Try the live demo" → `/demo` → seeded dashboard. Runs against the production build via `vite preview` on dedicated port 5273 with forced demo-mode env vars; `PLAYWRIGHT_CHANNEL=chrome` supported because bundled Chromium may be unavailable.
 - [x] Performance pass: lazy routes, detail cache mirroring to avoid refetch churn, lazy `canvas-confetti` import, images with alt text/`loading="lazy"`; Vite chunk-size warning (>500 kB, mostly Supabase + React vendor code) accepted as informational.
 - [x] Accessibility pass: labelled inputs (including `Field` multi-child support and the sign-in password label fix), visible focus rings, keyboard-operable envelope/cake/lightbox/music/voice controls, live regions for save/save-error/music/playback status, reduced-motion handling.
 - [x] README: overview, features, stack, quick start (demo + Supabase), env vars, migrations, RLS/storage verification queries, scripts, tests (incl. browser notes), routes, structure, security/privacy notes, deployment, demo limitations, troubleshooting.
@@ -161,6 +161,17 @@ Bugs found and fixed during verification:
 | Security | Migrations 0001–0004, owner-only RLS, private bucket, public RPC, README verification queries |
 | Tests | Vitest (`src/test`) + Playwright (`e2e/dearly.spec.ts`) |
 | Docs | `README.md` + `docs/` + ADR |
+
+## Releases after v1.0 (GitHub + GitHub Pages)
+
+| Version | Change | Verification |
+|---|---|---|
+| `v1.0.1` | `vite.config.ts` reads `VITE_BASE_PATH` from `process.env` (Vitest/CI startup fix). | CI green on `main` and `develop`. |
+| `v1.0.2` | `public/404.html` + `index.html` restore script so direct deep links work on GitHub Pages. | Deploy workflow green; live deep-link check. |
+| `v1.0.3` | Base-path-aware routing, share links, auth redirects, error-boundary reload (`src/shared/lib/paths.ts`); `CHANGELOG.md` added. | Typecheck, lint, 20 Vitest files / 234 tests; sub-path preview smoke test; live Pages smoke test (landing, deep link, sign-in, studio, public page). |
+| `v1.1.0` | One-click live demo: `/demo` (`DemoEntryPage`), landing "Try the live demo" CTAs, optional Supabase repository Variables in the Pages build. | Typecheck, lint, 21 Vitest files / 235 tests, 6 Playwright journeys green; verified live at `https://mmatinmobini.github.io/dearly/`. |
+
+GitHub Actions: `.github/workflows/ci.yml` (typecheck, lint, tests, build on pushes/PRs to `main` and `develop`) and `.github/workflows/deploy.yml` (production build + GitHub Pages deploy on push to `main`). Versioning: `npm version patch|minor|major -m "chore(release): v%s"` then `git push origin main --tags` and fast-forward `develop`.
 
 ## Known follow-ups (not blocking MVP)
 

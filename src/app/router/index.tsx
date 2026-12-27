@@ -101,6 +101,14 @@ export const routes: RouteObject[] = [
         ),
       },
       {
+        path: 'demo',
+        element: lazyPage(
+          () => import('@/features/authentication/pages/demo-entry-page'),
+          'full',
+          'Setting up the live demo…',
+        ),
+      },
+      {
         path: 'b/:shareToken',
         element: lazyPage(
           () => import('@/features/public-experience/pages/public-birthday-page'),

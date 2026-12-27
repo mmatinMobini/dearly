@@ -19,6 +19,7 @@ import { Link, Navigate } from 'react-router-dom';
 import { useAuthStore } from '@/features/authentication/store/auth-store';
 import { ThemeThumb } from '@/features/birthdays/components/theme-thumb';
 import { THEME_PRESETS } from '@/features/themes/model/presets';
+import { isDemoMode } from '@/infrastructure';
 import { Logo } from '@/shared/components/logo';
 import { useDocumentMeta } from '@/shared/hooks/use-document-meta';
 import { buttonVariants } from '@/shared/ui/button';
@@ -221,6 +222,14 @@ export default function LandingPage() {
             <NavAnchor href="#how-it-works">How it works</NavAnchor>
             <NavAnchor href="#themes">Themes</NavAnchor>
             <NavAnchor href="#privacy">Privacy</NavAnchor>
+            {isDemoMode ? (
+              <Link
+                to="/demo"
+                className="rounded-[var(--d-radius-sm)] px-3 py-2 text-sm font-semibold text-primary transition-colors hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                Live demo
+              </Link>
+            ) : null}
           </nav>
           <div className="flex items-center gap-2">
             <Link to="/auth/sign-in" className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
@@ -262,14 +271,31 @@ export default function LandingPage() {
                 Dearly turns your favorite photos, a note in your voice, a song, and the words you’ve been meaning
                 to say into one private, interactive birthday experience — opened with a single link.
               </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <Link to="/auth/sign-up" className={buttonVariants({ size: 'lg', className: 'h-13 px-7 text-[15px]' })}>
-                  Create your first birthday
-                  <ArrowRight aria-hidden="true" />
-                </Link>
-                <a href="#moments" className={buttonVariants({ variant: 'secondary', size: 'lg', className: 'h-13 px-6' })}>
-                  See what’s inside
-                </a>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                {isDemoMode ? (
+                  <>
+                    <Link to="/demo" className={buttonVariants({ size: 'lg', className: 'h-13 px-7 text-[15px]' })}>
+                      <Sparkles aria-hidden="true" />
+                      Try the live demo
+                    </Link>
+                    <Link
+                      to="/auth/sign-up"
+                      className={buttonVariants({ variant: 'secondary', size: 'lg', className: 'h-13 px-6' })}
+                    >
+                      Create your first birthday
+                    </Link>
+                  </>
+                ) : (
+                  <>
+                    <Link to="/auth/sign-up" className={buttonVariants({ size: 'lg', className: 'h-13 px-7 text-[15px]' })}>
+                      Create your first birthday
+                      <ArrowRight aria-hidden="true" />
+                    </Link>
+                    <a href="#moments" className={buttonVariants({ variant: 'secondary', size: 'lg', className: 'h-13 px-6' })}>
+                      See what’s inside
+                    </a>
+                  </>
+                )}
               </div>
               <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-[13px] font-medium text-muted">
                 {['Free to use', 'No app for them to download', 'Private link, pause any time'].map((item) => (
@@ -279,6 +305,16 @@ export default function LandingPage() {
                   </li>
                 ))}
               </ul>
+              {isDemoMode ? (
+                <p className="mt-5 text-[13px] font-semibold">
+                  <a
+                    href="#moments"
+                    className="rounded-[var(--d-radius-sm)] text-muted underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    See what’s inside ↓
+                  </a>
+                </p>
+              ) : null}
             </div>
 
             <HeroArt />
@@ -525,6 +561,15 @@ export default function LandingPage() {
                   I already have an account
                 </Link>
               </div>
+              {isDemoMode ? (
+                <Link
+                  to="/demo"
+                  className="mt-5 inline-flex items-center gap-1.5 rounded-[var(--d-radius-sm)] text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  <Sparkles className="size-4" aria-hidden="true" />
+                  Or explore the live demo first — no account needed
+                </Link>
+              ) : null}
             </div>
           </div>
         </section>
@@ -540,6 +585,7 @@ export default function LandingPage() {
             <a href="#moments" className="hover:text-foreground">The moments</a>
             <a href="#how-it-works" className="hover:text-foreground">How it works</a>
             <a href="#privacy" className="hover:text-foreground">Privacy</a>
+            {isDemoMode ? <Link to="/demo" className="hover:text-foreground">Live demo</Link> : null}
             <Link to="/auth/sign-in" className="hover:text-foreground">Sign in</Link>
             <Link to="/auth/sign-up" className="hover:text-foreground">Create account</Link>
           </nav>

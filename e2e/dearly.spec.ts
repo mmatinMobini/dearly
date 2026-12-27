@@ -329,3 +329,20 @@ test('accounts: failed sign-in, sign-up into an empty workspace, and unavailable
   await page.goto('/this/route/does/not/exist');
   await expect(page.getByRole('heading', { name: 'We couldn’t find that page.' })).toBeVisible();
 });
+
+test('live demo: the landing call-to-action opens the seeded demo workspace in one click', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Make their birthday feel like');
+
+  // The landing page advertises the live demo and hands off to /demo.
+  await page.getByRole('link', { name: 'Try the live demo' }).click();
+  await expect(page).toHaveURL(/\/demo$/);
+  await expect(page.getByRole('heading', { name: 'Setting up your demo workspace…' })).toBeVisible();
+
+  // Seeding finishes, signs in the demo account, and forwards to the workspace.
+  await expect(page).toHaveURL(/\/dashboard$/, { timeout: 45_000 });
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(/,\s*Maya\.$/);
+  await expect(page.getByText('Local demo').first()).toBeVisible();
+});

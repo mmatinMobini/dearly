@@ -2,6 +2,16 @@
 
 All notable changes to Dearly are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] — 2026-12-27
+
+### Added
+
+- **One-click live demo entry (`/demo`).** `DemoEntryPage` signs into the seeded demo workspace in demo mode (seeding the four sample birthdays on first use), forwards to `/dashboard`, and shows branded loading, error/retry, and "not available on this Supabase deployment" states.
+- **Live demo call-to-actions on the landing page** (demo mode only): "Try the live demo" hero button, a "Live demo" link in the header and footer, and a final-CTA link under the sign-up buttons.
+- **Optional Supabase configuration for the Pages build.** `.github/workflows/deploy.yml` reads `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` from repository Variables; when unset the deployment stays in demo mode.
+- New tests: Playwright journey for landing → `/demo` → dashboard, and a component test for the non-demo `/demo` fallback.
+- README "Live demo" section, `/demo` route documentation, and live-demo notes in the self-hosting guide.
+
 ## [1.0.3] — 2026-12-27
 
 ### Fixed
