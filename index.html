@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F7F2EA" />
+    <meta
+      name="description"
+      content="Dearly helps you create a personal, interactive birthday experience for someone you love."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Dearly — Birthday experiences, made with care</title>
+    <script>
+      // Apply saved dashboard appearance before first paint to avoid a theme flash.
+      (function () {
+        try {
+          var raw = localStorage.getItem('dearly-ui-theme');
+          var mode = 'system';
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            mode = (parsed && parsed.state && parsed.state.mode) || 'system';
+          }
+          var dark =
+            mode === 'dark' ||
+            (mode === 'system' &&
+              window.matchMedia &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.classList.toggle('dark', !!dark);
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch (_) {
+          /* ignore */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

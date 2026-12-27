@@ -1,0 +1,333 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import './experience.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted-foreground);
+  --color-subtle: var(--subtle-foreground);
+  --color-inverse: var(--inverse-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-sage: var(--sage);
+  --color-sage-soft: var(--sage-soft);
+  --color-sage-foreground: var(--sage-foreground);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-foreground: var(--gold-foreground);
+
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-danger-soft: var(--danger-soft);
+  --color-ring: var(--ring);
+
+  --font-sans: 'Manrope Variable', 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Fraunces Variable', 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-script: 'Caveat Variable', 'Caveat', 'Segoe Script', cursive;
+
+  --radius-xs: var(--d-radius-xs);
+  --radius-sm: var(--d-radius-sm);
+  --radius-md: var(--d-radius-md);
+  --radius-lg: var(--d-radius-lg);
+  --radius-xl: var(--d-radius-xl);
+  --radius-2xl: var(--d-radius-2xl);
+
+  --shadow-xs: var(--elevation-xs);
+  --shadow-card: var(--elevation-card);
+  --shadow-float: var(--elevation-float);
+
+  --ease-soft: var(--ease-out-soft);
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: 'ss01' on, 'cv11' on;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 520;
+    letter-spacing: -0.02em;
+    font-variation-settings: 'SOFT' 40, 'WONK' 0;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--primary) 22%, transparent);
+    color: var(--foreground);
+  }
+
+  button,
+  [role='button'],
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--subtle-foreground);
+    opacity: 1;
+  }
+
+  img,
+  svg,
+  video,
+  canvas {
+    display: block;
+  }
+}
+
+@utility paper-gradient {
+  background-image:
+    radial-gradient(1100px 520px at 88% -10%, color-mix(in srgb, var(--accent) 42%, transparent), transparent 62%),
+    radial-gradient(820px 480px at -8% 8%, color-mix(in srgb, var(--sage-soft) 70%, transparent), transparent 58%),
+    linear-gradient(180deg, var(--background), var(--background));
+}
+
+@utility subtle-grain {
+  position: relative;
+  isolation: isolate;
+}
+
+.subtle-grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+.dark .subtle-grain::before {
+  mix-blend-mode: screen;
+  opacity: 0.16;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility scrollbar-soft {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+@keyframes dearly-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dearly-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dearly-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes dearly-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.animate-fade-up {
+  animation: dearly-fade-up 520ms var(--ease-out-soft) both;
+}
+
+.animate-fade-in {
+  animation: dearly-fade-in 420ms var(--ease-out-soft) both;
+}
+
+.animate-float-soft {
+  animation: dearly-float 6s ease-in-out infinite;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--surface-sunken) 20%,
+    color-mix(in srgb, var(--surface-sunken) 55%, var(--surface)) 50%,
+    var(--surface-sunken) 80%
+  );
+  background-size: 200% 100%;
+  animation: dearly-shimmer 1.5s linear infinite;
+}
+
+/* Sonner toast theming */
+[data-sonner-toaster] {
+  --width: min(380px, calc(100vw - 2rem));
+  font-family: var(--font-sans);
+}
+
+[data-sonner-toast].dearly-toast {
+  background: var(--surface-raised);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  box-shadow: var(--elevation-float);
+  border-radius: var(--radius-lg);
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.875rem 1rem;
+}
+
+[data-sonner-toast].dearly-toast [data-description] {
+  color: var(--muted-foreground);
+}
+
+[data-sonner-toast].dearly-toast [data-button] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-radius: var(--radius-sm);
+}
+
+[data-sonner-toast].dearly-toast [data-cancel-button] {
+  background: var(--surface-sunken);
+  color: var(--foreground);
+}
+
+/* Native dialog animation hooks */
+.dearly-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: var(--overlay);
+  backdrop-filter: blur(4px);
+  animation: dearly-fade-in 180ms ease-out both;
+}
+
+.dearly-modal-content {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: calc(var(--z-modal) + 1);
+  width: min(92vw, 34rem);
+  max-height: min(88dvh, 52rem);
+  transform: translate(-50%, -50%);
+  overflow: auto;
+  background: var(--surface-raised);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--d-radius-xl);
+  box-shadow: var(--elevation-float);
+  animation: dearly-fade-up 220ms var(--ease-out-soft) both;
+}
+
+.dearly-dropdown-content {
+  z-index: calc(var(--z-modal) + 2);
+  min-width: 12rem;
+  padding: 0.375rem;
+  background: var(--surface-raised);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--d-radius-md);
+  box-shadow: var(--elevation-float);
+  animation: dearly-fade-in 140ms ease-out both;
+}
+
+.dearly-tooltip-content {
+  z-index: calc(var(--z-modal) + 3);
+  max-width: 18rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--d-radius-sm);
+  background: var(--foreground);
+  color: var(--background);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  font-weight: 500;
+  box-shadow: var(--elevation-card);
+  animation: dearly-fade-in 120ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

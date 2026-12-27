@@ -1,0 +1,37 @@
+# Dearly — Supabase CLI project configuration (local development)
+# Start with: supabase start
+# Apply migrations with: supabase db reset (recreates local DB from migrations)
+
+project_id = "dearly"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[db.pooler]
+enabled = false
+port = 54329
+pool_mode = "transaction"
+default_pool_size = 20
+max_client_conn = 100
+
+[storage]
+enabled = true
+file_size_limit = "50MiB"
+
+[auth]
+enabled = true
+site_url = "http://localhost:5173"
+additional_redirect_urls = [
+  "http://localhost:5173/auth/reset-password",
+  "http://localhost:5173/auth/sign-in",
+]
+jwt_expiry = 3600
+enable_signup = true
