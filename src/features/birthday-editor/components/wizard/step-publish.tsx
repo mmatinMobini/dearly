@@ -17,6 +17,7 @@ import { findSection, getImageAssets } from '@/features/birthdays/utils/page-hel
 import { validateForPublish } from '@/features/birthday-editor/model/draft-validation';
 import { cn } from '@/shared/lib/cn';
 import { getErrorMessage } from '@/shared/lib/errors';
+import { withBasePath } from '@/shared/lib/paths';
 import { formatBirthdayWithYear } from '@/shared/utils/date';
 import { pluralize } from '@/shared/utils/format';
 import { Alert } from '@/shared/ui/alert';
@@ -194,7 +195,7 @@ export function StepPublish({ ownerId, page, patchCached, onBack, canGoBack }: W
                 <ArrowRight aria-hidden="true" />
               </Link>
               <a
-                href={`/b/${page.shareToken}`}
+                href={withBasePath(`/b/${page.shareToken}`)}
                 target="_blank"
                 rel="noreferrer"
                 className={buttonVariants({ variant: 'secondary', size: 'lg' })}

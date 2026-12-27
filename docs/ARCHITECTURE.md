@@ -280,7 +280,9 @@ Persistence semantics:
 
 ## 6. Routing and Code Splitting
 
-`src/app/router/index.tsx` exports `routes` and `createAppRouter()` using `createBrowserRouter`. `RootLayout` wraps every route with `errorElement: <RouteErrorScreen />` ("Something went sideways" with retry/reload and home actions).
+`src/app/router/index.tsx` exports `routes` and `createAppRouter()` using `createBrowserRouter(routes, { basename: getRouterBasename() })`. `RootLayout` wraps every route with `errorElement: <RouteErrorScreen />` ("Something went sideways" with retry/reload and home actions).
+
+**Sub-path deployments:** `src/shared/lib/paths.ts` derives the deployment base from `import.meta.env.BASE_URL` (`/` in dev, `/dearly/` when built with `VITE_BASE_PATH=/dearly/`). `getRouterBasename()` feeds React Router so all `<Link>`/`navigate` targets resolve under the base; `withBasePath()` is used for raw `href` anchors such as "Open the celebration"/"Live page"; `toAbsoluteAppUrl()` builds share links (`buildShareUrl`) and Supabase auth redirect URLs; `getBasePath()` is used by the error boundary's reload button. On GitHub Pages, `public/404.html` bounces unknown paths to the base and `index.html` restores the full path before React Router mounts (see `README.md` → Self-hosting on GitHub).
 
 - **Eager:** auth screens, `OverviewPage`, layouts, guards, error/fallback screens.
 - **Lazy (`React.lazy` + `Suspense`):** landing page, BirthdaysPage, CalendarPage, LibraryPage, SettingsPage, NewBirthdayPage, BirthdayWizardPage, StudioPage, PreviewPage, PublicBirthdayPage. A branded `RouteFallback` is shown while chunks load.

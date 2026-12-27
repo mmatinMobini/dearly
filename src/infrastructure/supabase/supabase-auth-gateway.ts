@@ -10,6 +10,7 @@ import type {
   Unsubscribe,
   UpdateProfileInput,
 } from '../contracts/auth-gateway';
+import { toAbsoluteAppUrl } from '@/shared/lib/paths';
 import type { DearlySupabaseClient } from './client';
 import { authErrorToAppError, supabaseErrorToAppError } from './errors';
 
@@ -66,7 +67,7 @@ export class SupabaseAuthGateway implements AuthGateway {
       password: input.password,
       options: {
         data: { display_name: input.displayName.trim() },
-        emailRedirectTo: `${window.location.origin}/auth/sign-in`,
+        emailRedirectTo: toAbsoluteAppUrl('/auth/sign-in'),
       },
     });
     if (error) throw authErrorToAppError(error);
@@ -91,7 +92,7 @@ export class SupabaseAuthGateway implements AuthGateway {
   async requestPasswordReset(emailInput: string): Promise<PasswordResetTicket> {
     const email = emailInput.trim().toLowerCase();
     const { error } = await this.client.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/auth/reset-password`,
+      redirectTo: toAbsoluteAppUrl('/auth/reset-password'),
     });
     if (error) throw authErrorToAppError(error);
     return { delivery: 'email', email };

@@ -36,6 +36,7 @@ import { queryKeys } from '@/shared/constants/query-keys';
 import { useDocumentMeta } from '@/shared/hooks/use-document-meta';
 import { cn } from '@/shared/lib/cn';
 import { getErrorMessage } from '@/shared/lib/errors';
+import { withBasePath } from '@/shared/lib/paths';
 import { Alert } from '@/shared/ui/alert';
 import { Button, buttonVariants } from '@/shared/ui/button';
 import {
@@ -539,7 +540,7 @@ export default function StudioPage() {
               Keep editing
             </Button>
             <a
-              href={`/b/${page.shareToken}`}
+              href={withBasePath(`/b/${page.shareToken}`)}
               target="_blank"
               rel="noreferrer"
               className={buttonVariants()}

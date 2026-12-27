@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { getBasePath } from '@/shared/lib/paths';
 import { Logo } from '@/shared/components/logo';
 import { Button } from '@/shared/ui/button';
 
@@ -25,7 +26,7 @@ export class AppErrorBoundary extends Component<Props, State> {
   }
 
   private reload = (): void => {
-    window.location.assign('/');
+    window.location.assign(getBasePath());
   };
 
   render(): ReactNode {

@@ -9,6 +9,7 @@ import { useEditorStore } from '@/features/birthday-editor/store/editor-store';
 import { PublicExperience } from '@/features/public-experience/components/public-experience';
 import { getServices } from '@/infrastructure';
 import { useDocumentMeta } from '@/shared/hooks/use-document-meta';
+import { withBasePath } from '@/shared/lib/paths';
 import { buttonVariants } from '@/shared/ui/button';
 import { EditorMessage } from '../components/editor-message';
 
@@ -89,7 +90,7 @@ export default function PreviewPage() {
           </span>
           {page.status === 'published' ? (
             <a
-              href={`/b/${page.shareToken}`}
+              href={withBasePath(`/b/${page.shareToken}`)}
               target="_blank"
               rel="noreferrer"
               className={buttonVariants({ variant: 'ghost', size: 'sm' })}

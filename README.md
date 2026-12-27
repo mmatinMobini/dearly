@@ -136,7 +136,7 @@ Demo data lives entirely in this browser: metadata in `localStorage` (`dearly.lo
 
 3. **Configure Auth URLs** in Supabase → Authentication → URL Configuration:
    - Site URL: your app origin (for example `https://dearly.example.com`, or `http://localhost:5173` for local use).
-   - Redirect URLs: add `<origin>/auth/reset-password` (and `<origin>/auth/sign-in` if you want the default fallback). The "Forgot password" flow sends the user to `/auth/reset-password` after they click the email link.
+   - Redirect URLs: add `<origin><base>/auth/reset-password` (and `<origin><base>/auth/sign-in` if you want the default fallback), where `<base>` is `/` for a root deployment or `/<repo>/` on a GitHub Pages project site (for example `https://<user>.github.io/dearly/auth/reset-password`). The app builds these URLs with the deployment base path automatically.
    - Email confirmation is optional. If "Confirm email" is enabled, sign-up shows a "check your inbox" state and the user signs in after confirming.
 
 4. **Create `.env.local`** from `.env.example` and fill in your project URL and **anon/publishable** key:
@@ -381,7 +381,7 @@ Dearly is a static single-page app (`npm run build` → `dist/`). Deploy `dist/`
 
 **Any static host** — configure the equivalent SPA fallback.
 
-Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in the hosting provider's build environment. They are baked in at build time, so a rebuild/redeploy is required to change them. Remember to add the production `/auth/reset-password` URL to Supabase Auth redirect URLs.
+Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in the hosting provider's build environment. They are baked in at build time, so a rebuild/redeploy is required to change them. If you deploy under a sub-path (for example GitHub Pages project sites), also set `VITE_BASE_PATH` (e.g. `/dearly/`). Remember to add the production `<origin><base>/auth/reset-password` URL to Supabase Auth redirect URLs.
 
 Before going live:
 
@@ -396,7 +396,10 @@ Before going live:
 
 Dearly follows **semantic versioning** (`MAJOR.MINOR.PATCH`) tracked in `package.json` and as git tags:
 
-- `v1.0.0` — initial stable release (current).
+- `v1.0.3` — base-path-aware routing, share links, and auth redirects for GitHub Pages sub-path hosting (current).
+- `v1.0.2` — `404.html` SPA fallback so direct links to `/b/:shareToken` and dashboard routes work on GitHub Pages.
+- `v1.0.1` — CI fix: read `VITE_BASE_PATH` from `process.env` in `vite.config.ts`.
+- `v1.0.0` — initial stable release.
 - **Patch** (`x.y.Z`) — bug fixes, docs, small refactors with no behavior change.
 - **Minor** (`x.Y.0`) — new backward-compatible features (new section type, theme, dashboard widget).
 - **Major** (`X.0.0`) — breaking changes (contract/data-model changes, removed features).
@@ -450,6 +453,8 @@ Dearly is a static SPA, so it can be self-hosted for free on **GitHub Pages** wi
 6. If you rename or fork the repository, update both `VITE_BASE_PATH` in `.github/workflows/deploy.yml` and `BASE` in `public/404.html` to `/<new-repo-name>/`, or empty for a user/org site.
 
 `public/404.html` is a GitHub Pages SPA fallback: GitHub Pages returns it for unknown paths such as `/dearly/b/<shareToken>`. It stores the requested path in `sessionStorage` and redirects to the app root; `index.html` restores the URL with `history.replaceState` before React Router mounts, so direct links to published birthdays and dashboard routes work.
+
+The app itself is base-path aware (`src/shared/lib/paths.ts`): React Router runs with `basename` set from `import.meta.env.BASE_URL`, and share links, "open live page" anchors, the error boundary's reload button, and Supabase auth redirect URLs all include the deployment base path. See `CHANGELOG.md` for the release history.
 
 The CI workflow (`.github/workflows/ci.yml`) runs on every push and pull request to `main` and `develop`, verifying typecheck, lint, unit tests, and the production build before anything is deployed.
 
@@ -510,7 +515,7 @@ For real sharing, use Supabase mode.
 |---|---|
 | App uses demo mode even though `.env.local` has Supabase values | Vite reads env at startup — restart `npm run dev`. Both values must be present and `VITE_SUPABASE_URL` must start with `http`. Check for stray quotes/spaces. |
 | "Invalid API key" or auth requests fail in Supabase mode | Confirm you used the anon/publishable key (not service_role) and that the project URL matches. |
-| Password reset email link lands on the wrong page or errors | Add `<origin>/auth/reset-password` to Supabase Auth → URL Configuration → Redirect URLs, and set Site URL to your origin. |
+| Password reset email link lands on the wrong page or errors | Add `<origin><base>/auth/reset-password` (including `/<repo>/` on a GitHub Pages project site) to Supabase Auth → URL Configuration → Redirect URLs, and set Site URL to your origin. |
 | Public link works in one browser but not another in demo mode | Expected — demo data is browser-local. Configure Supabase for real sharing. |
 | Media upload fails in Supabase mode | Check the `birthday-media` bucket exists and is private (migration 0003), file type/size is within limits (images ≤ 15 MB input / 5 MB output, audio ≤ 25 MB), and you are signed in. |
 | Microphone recording unavailable | Browsers require a secure context (`https://` or `localhost`) for microphone capture. Use the audio upload fallback. |

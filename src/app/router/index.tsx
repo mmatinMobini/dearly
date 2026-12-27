@@ -7,6 +7,7 @@ import NotFoundPage from '@/app/pages/not-found-page';
 import { GuestRoute, ProtectedRoute } from '@/app/router/guards';
 import { RouteErrorScreen } from '@/app/router/route-error';
 import { RouteFallback } from '@/app/router/fallback';
+import { getRouterBasename } from '@/shared/lib/paths';
 import SignInPage from '@/features/authentication/pages/sign-in-page';
 import SignUpPage from '@/features/authentication/pages/sign-up-page';
 import ForgotPasswordPage from '@/features/authentication/pages/forgot-password-page';
@@ -113,5 +114,6 @@ export const routes: RouteObject[] = [
 ];
 
 export function createAppRouter() {
-  return createBrowserRouter(routes);
+  // Keep routing base-aware so GitHub Pages project sites (/<repo>/) work.
+  return createBrowserRouter(routes, { basename: getRouterBasename() });
 }
